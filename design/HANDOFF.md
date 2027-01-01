@@ -30,7 +30,7 @@ Inspect the exact files before implementation. Preserve official artwork and pro
 
 ## Responsive design rule
 
-Follow the exact composition shown in the approved UI reference. Do not impose stacking, tabs, a carousel, a slide selector, or autoplay unless that behavior is visibly present in the reference. For unshown viewport sizes, make a conservative adaptation that preserves the same hierarchy and provides access to both Education and Travel.
+Follow the exact composition shown in the approved UI reference. On mobile, implement the owner-approved two-slide carousel: Education and Travel, automatically advancing after a 5-second dwell, with visible and accessible manual controls. Pause rotation during user interaction, respect reduced-motion preferences, and do not make swipe the only navigation method. For unshown viewport sizes, adapt conservatively while preserving both services.
 
 ## Handoff status
 
