@@ -54,30 +54,9 @@ Do not replace the approved visual reference with a generic travel template or a
 
 ## 3. Brand and design system
 
-### 3.1 Color tokens
+### 3.1 Canonical color tokens
 
-Use these centralized tokens. Do not scatter arbitrary hex values through components.
-
-| Token | Hex | Primary use |
-|---|---|---|
-| Navy 950 | `#000F41` | Main header, footer, primary dark brand surfaces |
-| Navy 900 | `#06143B` | Hero and dark content surfaces |
-| Navy 800 | `#10234D` | Secondary navy surfaces |
-| Gold 500 | `#F5C800` | Primary CTA, active states, key highlights |
-| Gold 600 | `#D9A900` | Hover/deeper gold accent |
-| Gold 300 | `#FFDF55` | Restrained decorative highlight |
-| White | `#FFFFFF` | Main content surfaces |
-| Slate 50 | `#F4F7FC` | Alternate light section background |
-| Slate 100 | `#E7ECF4` | Borders and dividers |
-| Slate 600 | `#536078` | Secondary text |
-| Slate 900 | `#172033` | Main text on light surfaces |
-
-Color rules:
-- Navy is the primary brand color; gold is the accent, not a competing background everywhere.
-- Use navy text on gold buttons.
-- Do not use small gold text on white as the default.
-- Verify text and control contrast against WCAG 2.2 AA.
-- No arbitrary gradients, extra accent colors, decorative blobs, or random tints.
+The machine-readable source of truth is [`design/tokens/colors.json`](design/tokens/colors.json). Implementations and supporting documentation must consume or reference that file rather than duplicating HEX values. The token values and usage rules require explicit owner approval before changes.
 
 ### 3.2 Typography
 
