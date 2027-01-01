@@ -23,7 +23,7 @@ Match its:
 - Section order/grouping, spacing, content width, cards, borders, radii, shadows, and footer.
 - Colors, type hierarchy, visual rhythm, and overall brand character.
 
-Do not invent a different layout. In particular, do not assume that the mobile hero should be stacked or converted to a carousel/tabs/two-slide selector. Follow the reference's actual mobile presentation. If a viewport is not represented, make a conservative responsive adaptation of the same design and preserve access to both Education and Travel. Do not add autoplay.
+Do not invent a different layout. The owner has approved a mobile two-slide carousel for Education and Travel. Automatically advance after a 5-second dwell and allow manual switching through visible, accessible controls. Pause automatic rotation while the user interacts, respect reduced-motion preferences, and do not make swipe the only navigation method. If a viewport is not represented, make a conservative responsive adaptation of the same design.
 
 If any text file conflicts with the reference, follow the reference and report the conflict. Never use an AI-generated redesign as a replacement for the supplied reference.
 
