@@ -28,25 +28,11 @@ The official logo and standalone emblem artwork are brand assets, not design pro
 
 The supplied reference is a visual target, not permission to use unlicensed third-party photography. Replace mockup photography with licensed or client-approved assets while matching the reference's subject, crop, placement, and visual treatment.
 
-## 2. Brand palette
+## 2. Canonical brand palette
 
-Use these as implementation tokens sampled/derived from the supplied brand artwork. The reference governs where and how each color is used.
+The authoritative, machine-readable color palette is [`tokens/colors.json`](tokens/colors.json). Use its token names, HEX values, semantic roles, usage guidance, and restrictions. Do not duplicate or independently redefine color values in implementation files or supporting documents.
 
-| Token | Hex | Intended use |
-|---|---|---|
-| Navy 950 | `#000F41` | Primary brand/header/footer background |
-| Navy 900 | `#06143B` | Hero panels, dark surfaces |
-| Navy 800 | `#10234D` | Secondary dark surface |
-| Gold 500 | `#F5C800` | Main CTA, active navigation, highlights |
-| Gold 600 | `#D9A900` | Gold hover/deeper accent |
-| Gold 300 | `#FFDF55` | Decorative highlight only |
-| White | `#FFFFFF` | Cards and primary content background |
-| Slate 50 | `#F4F7FC` | Alternate section background |
-| Slate 100 | `#E7ECF4` | Borders/dividers |
-| Slate 600 | `#536078` | Secondary body text |
-| Slate 900 | `#172033` | Main text on light surfaces |
-
-Gold text on white is not an acceptable default for small text. Use navy text on gold buttons where consistent with the reference. Check all text/background pairs for WCAG 2.2 AA contrast. Do not introduce gradients, extra accent colors, or random tints without a clear token-level reason.
+The palette remains Navy Blue, Gold, White, and the approved slate neutrals. Any new token or value change requires explicit owner approval. Check all text/background pairs against WCAG 2.2 AA.
 
 ## 3. Typography
 
