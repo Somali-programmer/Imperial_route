@@ -25,7 +25,7 @@ The site must feel like an established international consultancy brand. It must 
 - Desktop hero: Split Hero with two balanced service panels.
 - Desktop panel order: Education left; Travel right.
 - A restrained diagonal gold divider separates the panels.
-- Mobile hero: stack the two service panels vertically, Education first. Do not hide either service behind autoplay or a carousel.
+- Mobile and tablet hero: reproduce the responsive composition shown in the approved UI reference. Do not independently stack, carousel, tab, or add autoplay unless the reference visibly specifies that behavior. For unshown viewports, adapt conservatively while keeping both services accessible.
 - Website copy and all user-facing UI: English.
 - Layout: mobile-first, responsive, accessible.
 - Use the existing official brand assets; do not redraw or reinterpret the logo.
@@ -290,7 +290,7 @@ Mobile-first breakpoints:
 At minimum, verify 360, 390, 768, 1024, 1280, 1440, and 1920px.
 
 Mobile:
-- Stack Education then Travel hero panels.
+- Follow the approved UI reference's mobile hero composition exactly; do not assume a stacked layout.
 - Keep both service CTAs visible without requiring a carousel.
 - Stack cards and form fields in one column.
 - Touch targets approximately 44×44 CSS pixels or larger.
@@ -348,7 +348,7 @@ Phase 1 homepage is ready for review when:
 - The approved Imperial Route brand assets are preserved.
 - Navy, gold, white, typography, spacing, and component styles are consistent.
 - Both Education and Travel are equally visible and understandable.
-- Desktop uses the split hero; mobile stacks both panels with Education first.
+- Desktop and mobile hero compositions match the approved UI reference; no independently invented responsive interaction is introduced.
 - All homepage sections follow the approved order.
 - University, news, testimonial, and company claims are verified or clearly withheld.
 - Every visible CTA and navigation item has a defined working destination.
