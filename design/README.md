@@ -8,6 +8,8 @@
 
 ## 1. Source of truth — mandatory
 
+The canonical product, scope, and engineering specification is [`../PROJECT_OVERVIEW.md`](../PROJECT_OVERVIEW.md). This file is a supporting visual design specification. In a conflict, the project overview governs product/engineering requirements and the approved UI reference governs visual composition.
+
 The **UI Design Reference image in `design/references/` is the single visual source of truth** for the website. Reproduce its visual direction faithfully. Do not redesign it, reinterpret it, replace it with a generic travel-agency template, or substitute an independently invented layout.
 
 The reference takes precedence over conflicting descriptions elsewhere in the repository. If any document, prompt, or implementation instruction conflicts with the reference, follow the reference and update the conflicting instruction.
