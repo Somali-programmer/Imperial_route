@@ -50,7 +50,7 @@ Primary conversion goals:
 | Deployment direction | Vercel |
 | Brand artwork | Use supplied logo and emblem without redesigning them |
 
-Do not replace the approved visual reference with a generic travel template or a newly invented design. Do not add a mobile carousel, tabs, autoplay, or a different hero structure unless it is explicitly present in the approved reference or the owner approves the change.
+Do not replace the approved visual reference with a generic travel template or a newly invented design. The owner has explicitly approved a mobile two-slide hero: Education and Travel, with automatic rotation after a 5-second dwell and manual user controls. Do not add other unapproved hero structures.
 
 ## 3. Brand and design system
 
@@ -389,7 +389,7 @@ Required visual QA widths:
 - 1440px
 - 1920px
 
-Do not use a carousel, autoplay, or swipe-only navigation unless that is part of the approved reference and separately confirmed.
+The mobile hero is an owner-approved two-slide carousel: automatically advance after a 5-second dwell, and allow manual switching through visible, accessible controls. Do not make swipe the only navigation method. Pause automatic rotation while a user is interacting with the carousel, and respect reduced-motion preferences.
 
 ## 11. Accessibility, SEO and performance
 
