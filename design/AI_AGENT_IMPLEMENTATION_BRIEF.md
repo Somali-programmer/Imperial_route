@@ -1,33 +1,64 @@
 # AI Agent Implementation Brief — Imperial Route
 
 ## Mission
-Implement the approved Imperial Route website using the design requirements and reference images in this folder. This is a production-oriented branded interface, not a generic travel-agency template. Preserve existing repository work and conventions.
+
+Implement the Imperial Route website using the approved brand assets, repository requirements, and the exact UI Design Reference in `design/references/`. This is a reference-led implementation, not a redesign exercise and not a generic travel-agency template.
 
 ## Required reading
-1. `design/README.md` — design system, palette, typography, page structure, content rules, accessibility, acceptance criteria.
-2. `design/homepage-visual-spec.md` — detailed homepage composition and responsive behavior.
-3. `design/HANDOFF.md` — scope and source-of-truth summary.
-4. `design/favicon/README.md` — favicon package installation.
-5. `design/references/` — original client visual references.
+
+1. `design/README.md` — source-of-truth rules, brand system, content, accessibility, and acceptance criteria.
+2. `design/homepage-visual-spec.md` — homepage content and reference-led visual requirements.
+3. `design/PHASE_1_IMPLEMENTATION_PACK.md` — approved Phase 1 scope and business requirements.
+4. `design/HANDOFF.md` — handoff and workflow.
+5. `design/ASSET_INVENTORY.md` — asset locations and preservation rules.
+6. `design/references/` — inspect the exact visual reference before writing UI code.
+
+## Non-negotiable design rule
+
+The exact UI Design Reference in `design/references/` is the single source of truth for visual implementation. Inspect it before coding and reproduce it faithfully.
+
+Match its:
+- Desktop, tablet, and mobile compositions where shown.
+- Header dimensions, logo placement, navigation, and CTA treatment.
+- Hero layout, panel proportions, image crops, typography, alignment, and controls.
+- Section order/grouping, spacing, content width, cards, borders, radii, shadows, and footer.
+- Colors, type hierarchy, visual rhythm, and overall brand character.
+
+Do not invent a different layout. In particular, do not assume that the mobile hero should be stacked or converted to a carousel/tabs/two-slide selector. Follow the reference's actual mobile presentation. If a viewport is not represented, make a conservative responsive adaptation of the same design and preserve access to both Education and Travel. Do not add autoplay.
+
+If any text file conflicts with the reference, follow the reference and report the conflict. Never use an AI-generated redesign as a replacement for the supplied reference.
 
 ## Work protocol
-1. Audit repository first: package manager, framework/version, routes, components, styling, assets, tests, deployment, current uncommitted changes.
-2. Report audit findings and a concise plan before significant edits.
-3. Work on a dedicated feature branch; never commit directly to main.
-4. Preserve existing functionality and unrelated files. Do not perform broad cleanup without approval.
-5. Do not merge, deploy, or alter production data unless separately authorized.
 
-## Design system
-- Premium Corporate; Navy Blue + Gold + White.
-- Use exact color tokens and typeface pairings in `design/README.md`.
-- Desktop/tablet: split hero, diagonal gold divider.
-- Mobile: two-slide hero selector, Education first, Travel second; no autoplay.
-- Keep consistent typography, spacing, buttons, cards, imagery, and section rhythm.
-- Preserve the supplied logo and emblem exactly; do not redraw, distort, crop, recolor, or replace them.
-- All UI, forms, labels, errors, buttons, and content must be in English.
-- No generic template sections, random colors, gradient blobs, fake counters, or unapproved visual effects.
+1. Audit repository first: branch, package manager, framework/version, routes, components, styling, assets, tests, deployment, and existing changes.
+2. Confirm which image file is the authoritative UI Design Reference. If multiple images are ambiguous, stop and ask rather than guessing.
+3. Report audit findings and a concise implementation plan before significant edits.
+4. Work on a dedicated feature branch; never commit directly to main.
+5. Preserve existing functionality and unrelated files. Do not perform broad cleanup without approval.
+6. Do not merge, deploy, or alter production data unless separately authorized.
+7. Do not claim work is complete unless validation actually passes.
 
-## Required routes
+## Product and content
+
+Imperial Route has two equally important divisions:
+
+**Education Consultancy**
+- Study opportunities in Ethiopia.
+- University and program information.
+- Admission guidance.
+- Scholarship information.
+- Student recruitment and support.
+
+**Travel Agency**
+- Flight booking assistance.
+- Visa guidance.
+- Hotel reservations.
+- Travel packages and tours.
+
+Only present services confirmed as offered by the business. All user-facing UI and copy must be in English. Use concise, professional, natural English. Do not invent contact details, company history, partner universities, airline/hotel partnerships, testimonials, awards, accreditations, statistics, or guarantees.
+
+## Routes
+
 - `/` Home
 - `/about` About Us
 - `/education` Education Consultancy
@@ -36,60 +67,51 @@ Implement the approved Imperial Route website using the design requirements and 
 - `/news` News & Updates / Scholarships
 - `/contact` Contact
 
-## Homepage order
-1. Header and navigation with Apply Now.
-2. Split Hero (Education left, Travel right on desktop).
-3. Trust/service strip.
-4. Core Services with two balanced cards.
-5. Study in Ethiopia.
-6. Travel Services.
-7. Why Imperial Route (verified facts only).
-8. News & Updates / Scholarships (dated content only).
-9. Final CTA.
-10. Footer with verified company details.
+## Homepage content
+
+Cover the approved business content: header/navigation, Education and Travel hero, trust/service indicators, core services, Study in Ethiopia, Partner Universities, Travel Services, Why Choose Imperial Route, News/Scholarships/Promotions, testimonials where approved, final CTA, and footer. Follow the reference's exact visual grouping and order rather than forcing an alternative layout.
 
 ## Forms
 
-### Travel enquiry (not booking)
-Fields: full name, email, phone/WhatsApp, service type (flight booking, visa assistance, hotel reservation, tour package, other), departure location where relevant, destination, preferred departure date, optional return date, number of travellers, message, consent to be contacted. Use conditional fields sensibly. Validate client and server. Show pending, success, validation-error, and server-error states. Confirmation means enquiry received only; never claim ticket/hotel confirmed or visa approved.
+### Travel enquiry — not booking
+
+Fields may include full name, email, phone/WhatsApp, service type, departure location where relevant, destination, preferred travel date, optional return date, traveller count, message, and consent. Use conditional fields where appropriate. Validate client and server. A successful submission means enquiry received only; it does not mean ticket issued, hotel confirmed, visa approved, or payment completed. Do not collect passport scans through a general enquiry form.
 
 ### Student application
-Multi-step stages:
+
+Use a structured multi-step application:
 1. Personal information.
 2. Academic background.
 3. Study preferences.
-4. Supporting information/documents only if necessary.
-5. Review, privacy notice, consent, submit.
+4. Supporting information/documents only if required.
+5. Review, privacy notice, consent, and submission.
 
-Provide progress, per-step validation, review-before-submit, and clear feedback. Collect minimum necessary information. Student documents, if required, must be private, authorized, validated server-side for size/type/content, and never exposed through public URLs. Submission does not guarantee admission, scholarship, or visa approval.
+Collect only necessary information. Validate each step and provide clear feedback. Private student documents require private storage, server-side validation, size/type limits, and staff-only access. Never expose documents through public URLs. Submission does not guarantee admission, scholarship, or visa approval.
 
 ## Supabase and integrations
-Inspect existing Supabase setup first. Do not invent credentials. Keep service-role keys server-only. Validate inputs server-side; protect public forms against spam/rate abuse. Anonymous users must not read submissions. Use tested RLS and staff authorization. Private storage only for approved required documents. Define retention/deletion before production data collection. Do not add payment, live flight APIs, visa integrations, CMS/admin dashboard, or unrelated portal functionality without explicit approval. Use development-only mocks if provider, credentials, schema, or privacy decisions are pending, and label them clearly.
 
-## Copywriting
-Write concise, polished, natural English. Avoid lorem ipsum, AI filler, robotic slogans, keyword stuffing, and unsupported claims. Use approved-direction copy:
-- Education heading: “Your Gateway to Higher Education in Ethiopia”
-- Education support: “Explore academic opportunities in Ethiopia with guidance on institutions, admission pathways, and scholarship information.”
-- Travel heading: “Explore the World with Imperial Route”
-- Travel support: “Get assistance with flight enquiries, visa guidance, hotel reservations, and travel planning.”
-- Core services heading: “Guidance for Your Education and Travel Goals”
-- Student CTA: “Start Your Application”
-- Travel CTA: “Send a Travel Enquiry”
-- Final CTA: “Where Would You Like Your Next Journey to Lead?”
+Inspect existing Supabase setup first. Do not invent credentials. Keep service-role keys server-only. Validate inputs server-side; protect public forms against spam/rate abuse. Anonymous users must not read submissions. Use tested RLS and staff authorization. Private storage only for approved required documents. Define retention/deletion before production data collection.
 
-Write suitable About, Education, Travel, News, and Contact copy using known facts only. Address, phone, email, opening hours, university/airline/hotel partners, testimonials, social URLs, statistics, awards, accreditation, and years of experience must remain clearly marked development placeholders until provided and verified. Never promise scholarships, admission, visa approval, flight availability, or hotel reservations.
+Do not add payment, live flight APIs, visa integrations, CMS/admin dashboard, or unrelated portal functionality without explicit approval. Use development-only mocks if provider, credentials, schema, or privacy decisions are pending, and label them clearly.
 
 ## Engineering
+
 - Use Next.js App Router + TypeScript + Tailwind CSS unless audit finds an existing approved setup to preserve.
-- Centralize tokens; no scattered arbitrary hex codes.
-- Reusable components: SiteHeader, DesktopNavigation, MobileNavigation, SplitHero, HeroPanel, TrustStrip, ServiceCard, SectionHeading, CTASection, SiteFooter, FormField, FormStepper, TravelEnquiryForm, StudentApplicationForm.
-- Semantic HTML, keyboard-operable controls, visible focus, proper labels, responsive images with dimensions.
+- Centralize design tokens; avoid scattered arbitrary hex values.
+- Prefer Server Components; add Client Components only for genuine interactions.
+- Reuse components without forcing a component structure that changes the reference.
+- Use server-side validation for form submission.
+- Never expose service-role keys or secrets in browser code.
 - Add page metadata, Open Graph basics, sitemap, robots behavior, and favicon metadata.
-- Avoid unnecessary dependencies and client JS.
-- Never expose secrets or real student/customer data in source control.
+- Avoid unnecessary dependencies and client JavaScript.
+- Never place real student/customer data or secrets in source control.
 
 ## Validation and handoff
-Run lint, TypeScript checks, tests, and production build. Verify no broken links/dead CTAs; test 360, 390, 768, 1024, 1280, 1440, 1920px; keyboard navigation, focus, reduced motion; form validation and all submission states; RLS/private document access if backend is implemented; no horizontal overflow/layout shift/clipped text. Report changed files, commands/results, preview screenshots, limitations, and missing owner inputs.
+
+Run lint, TypeScript checks, tests, and production build. Verify no broken links/dead CTAs; test 360, 390, 768, 1024, 1280, 1440, and 1920px; keyboard navigation, focus, reduced motion; form validation and submission states; RLS/private document access if backend is implemented; no horizontal overflow/layout shift/clipped text.
+
+Report changed files, commands/results, preview screenshots, limitations, and missing owner inputs.
 
 ## Definition of done
-The website is recognizably the approved Imperial Route design across devices, all content is English, brand artwork is preserved, Travel enquiry and Student application are distinct workflows, sensitive data is protected, and validation passes. Do not claim production integrations or security tests that were not actually completed.
+
+The implementation faithfully matches the approved UI Design Reference at the shown viewports, preserves Imperial Route brand artwork, represents Education and Travel accurately, keeps student application and travel enquiry distinct, protects sensitive data, and passes the validation that is reported. Do not claim production integrations or security tests that were not completed.
