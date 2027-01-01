@@ -25,28 +25,14 @@ The site must feel like an established international consultancy brand. It must 
 - Desktop hero: Split Hero with two balanced service panels.
 - Desktop panel order: Education left; Travel right.
 - A restrained diagonal gold divider separates the panels.
-- Mobile hero: stack the two service panels vertically, Education first. Do not hide either service behind autoplay or a carousel.
+- Mobile hero: use the owner-approved two-slide carousel (Education and Travel), automatically advancing after a 5-second dwell. Provide visible, accessible manual controls. Pause rotation during user interaction, respect reduced-motion preferences, and do not make swipe the only navigation method. Tablet follows the approved reference; adapt conservatively at unshown widths.
 - Website copy and all user-facing UI: English.
 - Layout: mobile-first, responsive, accessible.
 - Use the existing official brand assets; do not redraw or reinterpret the logo.
 
-### 2.1 Color tokens
+### 2.1 Canonical color tokens
 
-| Token | Hex | Use |
-|---|---|---|
-| Navy 950 | #000F41 | Header, footer, primary brand surfaces |
-| Navy 900 | #06143B | Hero panels and dark surfaces |
-| Navy 800 | #10234D | Secondary dark surfaces |
-| Gold 500 | #F5C800 | Main CTA and active accents |
-| Gold 600 | #D9A900 | Hover and deeper accent |
-| Gold 300 | #FFDF55 | Limited decorative highlight |
-| White | #FFFFFF | Main content surfaces |
-| Slate 50 | #F4F7FC | Alternate section background |
-| Slate 100 | #E7ECF4 | Borders and dividers |
-| Slate 600 | #536078 | Secondary text |
-| Slate 900 | #172033 | Main text on light surfaces |
-
-Use navy text on gold buttons. Do not use small gold text on white as a default. Verify contrast against WCAG 2.2 AA. Do not add unapproved colors or gradients.
+Use [`design/tokens/colors.json`](tokens/colors.json) as the single source of truth for all brand colors, HEX values, semantic roles, and usage restrictions. Do not hardcode duplicate palette values or introduce unapproved colors. Any palette change requires explicit owner approval. Verify text/background contrast against WCAG 2.2 AA.
 
 ### 2.2 Layout rules
 
@@ -290,14 +276,13 @@ Mobile-first breakpoints:
 At minimum, verify 360, 390, 768, 1024, 1280, 1440, and 1920px.
 
 Mobile:
-- Stack Education then Travel hero panels.
-- Keep both service CTAs visible without requiring a carousel.
+- Implement the two-slide mobile hero with a 5-second automatic dwell and visible, accessible manual controls. Ensure both Education and Travel remain discoverable without relying on autoplay.
 - Stack cards and form fields in one column.
 - Touch targets approximately 44×44 CSS pixels or larger.
 - No horizontal overflow, clipped content, or tiny navigation text.
 
 Tablet:
-- Use side-by-side hero panels only when each panel has sufficient room for readable content.
+- Match the tablet composition shown in the approved UI reference. If the reference does not show the target width, adapt the same visual system conservatively without changing the hero concept.
 - Collapse navigation before it becomes crowded.
 
 Desktop:
@@ -348,7 +333,7 @@ Phase 1 homepage is ready for review when:
 - The approved Imperial Route brand assets are preserved.
 - Navy, gold, white, typography, spacing, and component styles are consistent.
 - Both Education and Travel are equally visible and understandable.
-- Desktop uses the split hero; mobile stacks both panels with Education first.
+- Desktop hero matches the approved UI reference. Mobile uses the approved two-slide Education/Travel carousel with 5-second automatic rotation and manual accessible controls, pauses during user interaction, and respects reduced-motion preferences.
 - All homepage sections follow the approved order.
 - University, news, testimonial, and company claims are verified or clearly withheld.
 - Every visible CTA and navigation item has a defined working destination.

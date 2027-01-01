@@ -1,31 +1,28 @@
 # Imperial Route
 
-**Educational Consultancy and Travel Agency**
+**International Education Consultancy and Travel Agency**
 
-Imperial Route is a Premium Corporate website project with two service divisions: Education Consultancy and Travel Agency.
+## Canonical project specification
 
-## Project source of truth
+Start with **[PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)**. It is the canonical source of truth for approved product scope, visual direction, responsive behavior, brand assets, technical architecture, security boundaries, and acceptance criteria.
 
-Read **[PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)** before making any project changes. It is the single canonical specification for:
-- Approved design direction, color tokens, typography, and visual reference.
-- Homepage information architecture, English copy direction, and responsive behavior.
-- Student Application and Travel Enquiry workflows.
-- Next.js, TypeScript, Tailwind CSS, and Supabase architecture boundaries.
-- Brand assets, favicon package, security, accessibility, QA, and phase scope.
-- Required operating instructions for AI coding agents.
+The approved visual references are stored in [design/references/](design/references/):
+- [UI homepage reference](design/references/UI-design-reference.webp)
+- [Horizontal brand lockup](design/references/header-name.webp)
+- [Standalone emblem](design/references/logo.webp)
 
-The approved UI reference images must be restored to `design/references/` before implementation. The current `main` branch audit did not find that directory; do not invent a replacement or start visual implementation without the approved reference.
+The UI reference governs visual composition at the viewports it depicts. Do not substitute a generic template or independently invent a different hero/mobile interaction. Where a viewport is not shown, adapt the same visual system conservatively.
 
-## Approved stack
+## Approved technology direction
 
 - Next.js App Router
 - TypeScript
 - Tailwind CSS
-- Supabase (approved backend direction)
+- Supabase (backend direction; production integration is separately scoped)
 - Vercel (deployment direction)
 
 ## Current status
 
-**Phase 1 — Design planning and homepage UI/UX.**
+Phase 1 — design planning and homepage UI/UX. The repository currently contains planning documentation and brand/reference assets, not an implemented Next.js application.
 
-No production backend integration, deployment, or merge should be assumed authorized. Follow the project overview and obtain owner approval before expanding scope.
+No merge, deployment, production database change, or third-party integration is authorized by this status alone. Follow the canonical overview and obtain approval for scope changes.

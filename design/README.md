@@ -8,6 +8,8 @@
 
 ## 1. Source of truth — mandatory
 
+The canonical product, scope, and engineering specification is [`../PROJECT_OVERVIEW.md`](../PROJECT_OVERVIEW.md). This file is a supporting visual design specification. In a conflict, the project overview governs product/engineering requirements and the approved UI reference governs visual composition.
+
 The **UI Design Reference image in `design/references/` is the single visual source of truth** for the website. Reproduce its visual direction faithfully. Do not redesign it, reinterpret it, replace it with a generic travel-agency template, or substitute an independently invented layout.
 
 The reference takes precedence over conflicting descriptions elsewhere in the repository. If any document, prompt, or implementation instruction conflicts with the reference, follow the reference and update the conflicting instruction.
@@ -20,31 +22,17 @@ This applies to:
 - Color usage, typography, spacing, borders, radii, shadows, and decorative details.
 - Desktop, tablet, and mobile presentation wherever the reference shows those viewport states.
 
-**Responsive rule:** follow the responsive behavior visible in the reference. Do not independently decide to stack hero panels, create a carousel/two-slide selector, add autoplay, or change the mobile composition unless that behavior is explicitly visible in the reference. Where a viewport is not shown, adapt the same visual system conservatively while preserving hierarchy, service balance, usability, and accessibility. Do not invent a new visual concept.
+**Responsive rule:** match the approved UI reference. On mobile, the hero is a two-slide carousel (Education and Travel): automatically advance after a 5-second dwell and provide visible, accessible manual controls. Pause automatic rotation while the user interacts with the carousel and respect reduced-motion preferences. Do not make swipe the only navigation method. For unshown viewport sizes, adapt the same visual system conservatively.
 
 The official logo and standalone emblem artwork are brand assets, not design prompts. Preserve their proportions, colors, and artwork. Never redraw, distort, crop, recolor, or replace them.
 
 The supplied reference is a visual target, not permission to use unlicensed third-party photography. Replace mockup photography with licensed or client-approved assets while matching the reference's subject, crop, placement, and visual treatment.
 
-## 2. Brand palette
+## 2. Canonical brand palette
 
-Use these as implementation tokens sampled/derived from the supplied brand artwork. The reference governs where and how each color is used.
+The authoritative, machine-readable color palette is [`tokens/colors.json`](tokens/colors.json). Use its token names, HEX values, semantic roles, usage guidance, and restrictions. Do not duplicate or independently redefine color values in implementation files or supporting documents.
 
-| Token | Hex | Intended use |
-|---|---|---|
-| Navy 950 | `#000F41` | Primary brand/header/footer background |
-| Navy 900 | `#06143B` | Hero panels, dark surfaces |
-| Navy 800 | `#10234D` | Secondary dark surface |
-| Gold 500 | `#F5C800` | Main CTA, active navigation, highlights |
-| Gold 600 | `#D9A900` | Gold hover/deeper accent |
-| Gold 300 | `#FFDF55` | Decorative highlight only |
-| White | `#FFFFFF` | Cards and primary content background |
-| Slate 50 | `#F4F7FC` | Alternate section background |
-| Slate 100 | `#E7ECF4` | Borders/dividers |
-| Slate 600 | `#536078` | Secondary body text |
-| Slate 900 | `#172033` | Main text on light surfaces |
-
-Gold text on white is not an acceptable default for small text. Use navy text on gold buttons where consistent with the reference. Check all text/background pairs for WCAG 2.2 AA contrast. Do not introduce gradients, extra accent colors, or random tints without a clear token-level reason.
+The palette remains Navy Blue, Gold, White, and the approved slate neutrals. Any new token or value change requires explicit owner approval. Check all text/background pairs against WCAG 2.2 AA.
 
 ## 3. Typography
 

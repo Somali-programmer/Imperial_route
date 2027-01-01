@@ -34,7 +34,7 @@ Content direction:
 - Supporting text: “Get assistance with flight enquiries, visa guidance, hotel reservations, and travel planning.”
 - CTA: “Explore Travel Services” → `/travel`
 
-Do not independently convert the mobile hero into stacked panels, tabs, a carousel, or a two-slide selector. Implement the mobile composition shown in the reference. If the reference does not show a specific viewport, make the smallest responsive adaptation needed to preserve the same visual identity, legibility, and access to both services. No autoplay.
+The mobile hero is an owner-approved two-slide carousel: Education first and Travel second. Automatically advance after a 5-second dwell and allow manual switching through visible, accessible controls. Pause automatic rotation during user interaction, respect reduced-motion preferences, and do not make swipe the only navigation method. For unshown viewport sizes, make the smallest responsive adaptation needed to preserve the same visual identity and legibility.
 
 ## Trust/service indicators
 
@@ -78,4 +78,4 @@ Use the reference as the guide for section heights, content width, spacing, card
 - Education actions lead to Education content.
 - Travel actions lead to Travel content or the enquiry form.
 - The mobile menu and all controls must be keyboard-operable and expose visible focus states.
-- Do not use a carousel or other interaction unless it is part of the reference itself.
+- The mobile hero carousel must support automatic and manual slide changes, with accessible controls and reduced-motion handling.

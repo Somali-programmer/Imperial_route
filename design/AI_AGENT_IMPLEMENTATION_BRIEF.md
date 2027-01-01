@@ -10,7 +10,6 @@ Implement the Imperial Route website using the approved brand assets, repository
 2. `design/homepage-visual-spec.md` — homepage content and reference-led visual requirements.
 3. `design/PHASE_1_IMPLEMENTATION_PACK.md` — approved Phase 1 scope and business requirements.
 4. `design/HANDOFF.md` — handoff and workflow.
-5. `design/ASSET_INVENTORY.md` — asset locations and preservation rules.
 6. `design/references/` — inspect the exact visual reference before writing UI code.
 
 ## Non-negotiable design rule
@@ -24,14 +23,14 @@ Match its:
 - Section order/grouping, spacing, content width, cards, borders, radii, shadows, and footer.
 - Colors, type hierarchy, visual rhythm, and overall brand character.
 
-Do not invent a different layout. In particular, do not assume that the mobile hero should be stacked or converted to a carousel/tabs/two-slide selector. Follow the reference's actual mobile presentation. If a viewport is not represented, make a conservative responsive adaptation of the same design and preserve access to both Education and Travel. Do not add autoplay.
+Do not invent a different layout. The owner has approved a mobile two-slide carousel for Education and Travel. Automatically advance after a 5-second dwell and allow manual switching through visible, accessible controls. Pause automatic rotation while the user interacts, respect reduced-motion preferences, and do not make swipe the only navigation method. If a viewport is not represented, make a conservative responsive adaptation of the same design.
 
 If any text file conflicts with the reference, follow the reference and report the conflict. Never use an AI-generated redesign as a replacement for the supplied reference.
 
 ## Work protocol
 
 1. Audit repository first: branch, package manager, framework/version, routes, components, styling, assets, tests, deployment, and existing changes.
-2. Confirm which image file is the authoritative UI Design Reference. If multiple images are ambiguous, stop and ask rather than guessing.
+2. Use `design/references/UI-design-reference.webp` as the approved UI Design Reference. Inspect it before coding; do not guess or substitute another design.
 3. Report audit findings and a concise implementation plan before significant edits.
 4. Work on a dedicated feature branch; never commit directly to main.
 5. Preserve existing functionality and unrelated files. Do not perform broad cleanup without approval.

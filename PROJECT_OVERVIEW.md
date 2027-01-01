@@ -50,34 +50,13 @@ Primary conversion goals:
 | Deployment direction | Vercel |
 | Brand artwork | Use supplied logo and emblem without redesigning them |
 
-Do not replace the approved visual reference with a generic travel template or a newly invented design. Do not add a mobile carousel, tabs, autoplay, or a different hero structure unless it is explicitly present in the approved reference or the owner approves the change.
+Do not replace the approved visual reference with a generic travel template or a newly invented design. The owner has explicitly approved a mobile two-slide hero: Education and Travel, with automatic rotation after a 5-second dwell and manual user controls. Do not add other unapproved hero structures.
 
 ## 3. Brand and design system
 
-### 3.1 Color tokens
+### 3.1 Canonical color tokens
 
-Use these centralized tokens. Do not scatter arbitrary hex values through components.
-
-| Token | Hex | Primary use |
-|---|---|---|
-| Navy 950 | `#000F41` | Main header, footer, primary dark brand surfaces |
-| Navy 900 | `#06143B` | Hero and dark content surfaces |
-| Navy 800 | `#10234D` | Secondary navy surfaces |
-| Gold 500 | `#F5C800` | Primary CTA, active states, key highlights |
-| Gold 600 | `#D9A900` | Hover/deeper gold accent |
-| Gold 300 | `#FFDF55` | Restrained decorative highlight |
-| White | `#FFFFFF` | Main content surfaces |
-| Slate 50 | `#F4F7FC` | Alternate light section background |
-| Slate 100 | `#E7ECF4` | Borders and dividers |
-| Slate 600 | `#536078` | Secondary text |
-| Slate 900 | `#172033` | Main text on light surfaces |
-
-Color rules:
-- Navy is the primary brand color; gold is the accent, not a competing background everywhere.
-- Use navy text on gold buttons.
-- Do not use small gold text on white as the default.
-- Verify text and control contrast against WCAG 2.2 AA.
-- No arbitrary gradients, extra accent colors, decorative blobs, or random tints.
+The machine-readable source of truth is [`design/tokens/colors.json`](design/tokens/colors.json). Implementations and supporting documentation must consume or reference that file rather than duplicating HEX values. The token values and usage rules require explicit owner approval before changes.
 
 ### 3.2 Typography
 
@@ -389,7 +368,7 @@ Required visual QA widths:
 - 1440px
 - 1920px
 
-Do not use a carousel, autoplay, or swipe-only navigation unless that is part of the approved reference and separately confirmed.
+The mobile hero is an owner-approved two-slide carousel: automatically advance after a 5-second dwell, and allow manual switching through visible, accessible controls. Do not make swipe the only navigation method. Pause automatic rotation while a user is interacting with the carousel, and respect reduced-motion preferences.
 
 ## 11. Accessibility, SEO and performance
 
