@@ -1,27 +1,34 @@
 # Imperial Route — Approved UI Design System
 
 **Status:** Design baseline for implementation  
-**Product:** Imperial Route — Educational Consultancy and Travel Agency  
+**Product:** Imperial Route — International Education Consultancy and Travel Agency  
 **Design direction:** Premium Corporate  
 **Language:** English only  
-**Primary brand colors:** Navy Blue, Gold, White  
-**Homepage composition:** Split Hero  
 **Architecture direction:** Next.js App Router + TypeScript + Tailwind CSS + Supabase
 
-## 1. Source of truth and visual references
+## 1. Source of truth — mandatory
 
-Use the three client-supplied images in the project conversation as the visual source of truth:
-1. The wide navy-and-gold Imperial Route wordmark: official brand lockup.
-2. The responsive homepage presentation showing tablet, phone, and desktop: authoritative homepage layout and responsive direction.
-3. The standalone crowned globe, IR monogram, and aircraft emblem: authoritative favicon/app-icon artwork.
+The **UI Design Reference image in `design/references/` is the single visual source of truth** for the website. Reproduce its visual direction faithfully. Do not redesign it, reinterpret it, replace it with a generic travel-agency template, or substitute an independently invented layout.
 
-Do not reinterpret the logo, invent a new symbol, or replace the supplied design with a generic travel-agency template. If reference files are added to the repository, store unchanged originals under `design/references/` and use them only as references. The favicon package is derived from the supplied emblem while preserving its proportions and artwork.
+The reference takes precedence over conflicting descriptions elsewhere in the repository. If any document, prompt, or implementation instruction conflicts with the reference, follow the reference and update the conflicting instruction.
 
-The supplied reference is a visual target, not permission to copy unlicensed third-party photography. Replace reference mockup photography with licensed or client-approved assets.
+This applies to:
+- Header and navigation proportions.
+- Logo placement and scale.
+- Hero composition, panel arrangement, image placement, text alignment, and CTA placement.
+- Section order and visual hierarchy.
+- Color usage, typography, spacing, borders, radii, shadows, and decorative details.
+- Desktop, tablet, and mobile presentation wherever the reference shows those viewport states.
+
+**Responsive rule:** follow the responsive behavior visible in the reference. Do not independently decide to stack hero panels, create a carousel/two-slide selector, add autoplay, or change the mobile composition unless that behavior is explicitly visible in the reference. Where a viewport is not shown, adapt the same visual system conservatively while preserving hierarchy, service balance, usability, and accessibility. Do not invent a new visual concept.
+
+The official logo and standalone emblem artwork are brand assets, not design prompts. Preserve their proportions, colors, and artwork. Never redraw, distort, crop, recolor, or replace them.
+
+The supplied reference is a visual target, not permission to use unlicensed third-party photography. Replace mockup photography with licensed or client-approved assets while matching the reference's subject, crop, placement, and visual treatment.
 
 ## 2. Brand palette
 
-Use these as initial implementation tokens sampled/derived from the supplied brand artwork. Keep the palette restrained: navy is the structural color, gold is the action/accent color, white is the content surface.
+Use these as implementation tokens sampled/derived from the supplied brand artwork. The reference governs where and how each color is used.
 
 | Token | Hex | Intended use |
 |---|---|---|
@@ -37,29 +44,29 @@ Use these as initial implementation tokens sampled/derived from the supplied bra
 | Slate 600 | `#536078` | Secondary body text |
 | Slate 900 | `#172033` | Main text on light surfaces |
 
-Gold text on white is not an acceptable default for small text. Use navy text on gold buttons. Check all text/background pairs for WCAG AA contrast. Do not introduce gradients, extra accent colors, or random tints without a clear token-level reason.
+Gold text on white is not an acceptable default for small text. Use navy text on gold buttons where consistent with the reference. Check all text/background pairs for WCAG 2.2 AA contrast. Do not introduce gradients, extra accent colors, or random tints without a clear token-level reason.
 
 ## 3. Typography
 
 - **Display/headings:** `Playfair Display` (serif), used selectively for premium editorial headings and the brand feel.
 - **Body/UI:** `Inter` (sans-serif), for navigation, paragraphs, forms, labels, buttons, and utility text.
 - Use supplied logo artwork for brand lettering; never typeset a substitute logo.
-- Headings use a consistent scale and line-height. Body text must remain readable on small screens. Avoid excessive uppercase text and long centered paragraphs.
+- Match the reference's font hierarchy, scale, weight, line-height, and alignment. Body text must remain readable on small screens.
 
 ## 4. Layout and visual language
 
 - Overall feel: established, premium, clear, credible, welcoming, and service-oriented.
-- Main content max-width: approximately 1240px; centered with fluid side gutters.
-- Use a 4px spacing rhythm: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px.
-- Use a restrained radius system: 8px for controls, 12–16px for cards, and larger radii only where the reference clearly calls for them.
-- Borders should be subtle. Shadows should be restrained and consistent.
+- Main content max-width: approximately 1240px unless the reference clearly specifies another proportion.
+- Use a consistent 4px spacing rhythm: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px.
+- Use restrained radii and shadows consistent with the reference.
 - Use one consistent icon family (Lucide or equivalent) with consistent stroke weight.
-- Avoid excessive glassmorphism, floating widgets, animated counters, parallax, noisy patterns, and template-like decorative blobs.
+- Do not add glassmorphism, floating widgets, animated counters, parallax, noisy patterns, or decorative blobs that are absent from the reference.
 
 ## 5. Header and navigation
 
-### Desktop
-A compact, deep-navy header with the official horizontal logo lockup at left, primary navigation, and a gold **Apply Now** action at right. Navigation:
+Use the reference for the exact header composition, height, alignment, logo scale, spacing, and responsive treatment.
+
+Required navigation destinations:
 - Home
 - About Us
 - Education
@@ -68,65 +75,45 @@ A compact, deep-navy header with the official horizontal logo lockup at left, pr
 - Contact
 - Apply Now
 
-Education and Travel may have dropdowns only when real child pages exist. Add a thin gold active indicator. A utility row for official email, phone, location, and social links may appear above the main navigation only after verified details are supplied.
-
-### Mobile/tablet
-Use the compact logo/emblem and a clear menu control. Menu opens as a keyboard-accessible panel/drawer; it must not obscure or trap users unexpectedly. Keep Apply Now discoverable. Do not shrink desktop navigation until it becomes unreadable.
+Education and Travel may have dropdowns only when real child pages exist. Keep keyboard navigation, visible focus, and mobile menu behavior accessible. A utility row for official email, phone, location, and social links may appear only after verified details are supplied.
 
 ## 6. Homepage structure
 
-Follow this exact order unless the product owner explicitly approves a change:
+The reference governs the exact visual composition and section treatment. The following business content must be represented without changing the reference's design language:
 
-1. **Header:** logo, navigation, Apply Now.
-2. **Split Hero:** two side-by-side service panels on desktop.
-   - Left: Education / Study in Ethiopia.
-   - Right: Travel / Travel Worldwide.
-   - A narrow, deliberate gold diagonal divider separates the two panels, matching the supplied visual.
-   - Each panel contains a small category eyebrow, a strong heading, short explanatory copy, one primary CTA, and one relevant image.
-   - Education CTA: **Explore Education** (links to Education page).
-   - Travel CTA: **Explore Travel Services** (links to Travel page).
-   - Do not place two competing primary buttons inside each panel.
-3. **Trust/service strip:** Education Consultancy, Travel Agency, Trusted & Reliable, Global Opportunities. These are service/value labels, not claims of accreditation or guarantees. Remove any claim that cannot be substantiated; do not publish 24/7 support unless confirmed.
-4. **Core Services:** clear introduction followed by two balanced service cards for Education Consultancy and Travel Agency.
-5. **Study in Ethiopia:** informative section explaining the education pathway and how Imperial Route assists. Use accurate, verified information.
-6. **Travel services:** flight enquiry, visa assistance, hotel reservations, and tour packages, where actually offered.
-7. **Why Imperial Route:** concise verified reasons to choose the agency. No fabricated statistics, partner counts, awards, or testimonials.
-8. **News & Updates / Scholarships:** current, dated content. Expired notices must be removed or clearly marked expired.
-9. **Final CTA:** invite visitors to make an education application or send a travel enquiry.
-10. **Footer:** official logo, short description, verified contact information, navigation, social links, and legal links.
+1. Header and navigation.
+2. Hero presenting both Education Consultancy and Travel Agency.
+3. Trust/service indicators.
+4. Core Services.
+5. Study in Ethiopia.
+6. Partner Universities.
+7. Travel Services.
+8. Why Choose Imperial Route?
+9. News, Scholarships and Promotions.
+10. Testimonials, final CTA and Footer.
 
-## 7. Responsive behavior
+If the reference groups, combines, or orders these elements differently, preserve its visible composition while ensuring all approved business information is covered. Do not add fabricated content to fill a section. Hide unavailable content or use clearly marked development placeholders.
 
-Use mobile-first responsive design. Suggested breakpoints:
-- Small mobile: 360–389px
-- Standard mobile: 390–639px
-- Tablet: 640–1023px
-- Laptop: 1024–1279px
-- Desktop: 1280px and above
+## 7. Business divisions and content
 
-### Mobile
-- Stack the two hero panels vertically; Education first, Travel second.
-- Keep each panel visually distinct, with its own image and CTA.
-- Do not squeeze two desktop panels into a narrow viewport.
-- Use image overlays only where needed to maintain text contrast.
-- Stack service cards in one column.
-- Keep forms single-column with large touch targets.
-- Avoid horizontal scrolling and clipped text.
+### Education Consultancy
+- Study opportunities in Ethiopia.
+- University and program information.
+- Admission guidance.
+- Scholarship information.
+- Student recruitment and support.
 
-### Tablet
-- Preserve the two-part visual identity. Use a split hero only if both panels have enough room for legible text and CTAs; otherwise stack.
-- Use two-column service cards when content fits.
-- Navigation may collapse to a menu before it becomes crowded.
+### Travel Agency
+- Flight booking assistance.
+- Visa guidance.
+- Hotel reservations.
+- Travel packages and tours.
 
-### Laptop and desktop
-- Use the split hero with balanced panel widths and image crops.
-- Keep content aligned to the same container grid.
-- Use two-column service cards and wider editorial sections.
-- Do not enlarge text or whitespace excessively on 1920px displays.
+Only present services confirmed as offered by the business. Do not imply a photographed institution, airline, or hotel is a formal partner.
 
 ## 8. Forms and user journeys
 
-### Travel: enquiry form (not a booking engine)
+### Travel enquiry (not a booking engine)
 The Travel CTA opens a dedicated Travel page or enquiry section with a travel enquiry form. Suggested fields:
 - Full name
 - Email address
@@ -144,60 +131,32 @@ Show conditional fields only when relevant. Validate on client and server. Provi
 
 ### Education: student application form
 The Education CTA and **Apply Now** should route to a dedicated student application flow. Suggested stages:
-1. Personal information: full name, email, phone, country of residence.
-2. Academic background: latest qualification, institution, graduation year, grades/result (only necessary fields).
-3. Study preferences: intended level, field/program, preferred institution, intended intake.
-4. Supporting information: statement/message and document upload only if required.
-5. Review and consent: summary, privacy notice, explicit consent, submit.
+1. Personal information.
+2. Academic background.
+3. Study preferences.
+4. Supporting information and document upload only if required.
+5. Review and consent.
 
-Use a stepper with progress, save/resume only if securely implemented, clear validation, and a review step. Do not ask for unnecessary sensitive information. Uploads must use private storage, server-side validation, size/type limits, and access controls. Never expose student documents through public URLs. Clearly state that submission is an application/request for consultancy and does not guarantee admission, scholarship, or visa approval.
+Use a stepper with progress, save/resume only if securely implemented, clear validation, and a review step. Do not ask for unnecessary sensitive information. Uploads must use private storage, server-side validation, size/type limits, and access controls. Never expose student documents through public URLs. Clearly state that submission does not guarantee admission, scholarship, or visa approval.
 
 ## 9. Content and copywriting requirements
 
-**All user-facing website content must be in English.** No Somali UI labels, mixed-language headings, or placeholder Latin text.
+**All user-facing website content must be in English.** Write clear, professional, human-sounding copy. Avoid exaggerated marketing claims, keyword stuffing, vague AI-style slogans, and generic filler.
 
-Write clear, professional, human-sounding copy in concise English. Avoid exaggerated marketing claims, keyword stuffing, vague AI-style slogans, and generic filler. Use specific service descriptions and clear actions.
-
-Suggested approved-direction copy (edit for factual accuracy before publication):
-
-- Education eyebrow: **STUDY IN ETHIOPIA**
-- Education headline: **Your Gateway to Higher Education in Ethiopia**
-- Education supporting copy: **Explore academic opportunities in Ethiopia with guidance on institutions, admission pathways, and scholarship information.**
-- Education CTA: **Explore Education**
-- Travel eyebrow: **TRAVEL WORLDWIDE**
-- Travel headline: **Explore the World with Imperial Route**
-- Travel supporting copy: **Get assistance with flight enquiries, visa guidance, hotel reservations, and travel planning.**
-- Travel CTA: **Explore Travel Services**
-- Core services heading: **Guidance for Your Education and Travel Goals**
-- Education card: **Explore study opportunities, admission guidance, and relevant scholarship information.**
-- Travel card: **Plan your journey with assistance for flights, visa processes, accommodation, and tours.**
-- Final CTA heading: **Where Would You Like Your Next Journey to Lead?**
-- Student action: **Start Your Application**
-- Travel action: **Send a Travel Enquiry**
-
-Do not claim guaranteed scholarships, admission, visa approval, lowest prices, official airline/university partnerships, accreditations, years of experience, number of students, or 24/7 service unless the client supplies evidence and approves the wording. Contact details, address, social accounts, testimonials, partner logos, and legal statements must be supplied and verified; never invent them. Use clearly marked temporary placeholders only during development.
+Do not claim guaranteed scholarships, admission, visa approval, lowest prices, official airline/university partnerships, accreditations, years of experience, number of students, or 24/7 service unless the client supplies evidence and approves the wording. Contact details, address, social accounts, testimonials, partner logos, and legal statements must be supplied and verified.
 
 ## 10. Imagery and assets
 
-- Education imagery: authentic, licensed photographs of students, learning environments, universities, and campus life. Reflect the intended audience respectfully and naturally.
+- Education imagery: authentic, licensed photographs of students, learning environments, universities, and campus life.
 - Travel imagery: licensed aircraft, destinations, airports, accommodation, and travel experiences.
-- Maintain consistent photographic treatment and image ratios.
+- Match the reference's image placement, aspect ratio, crop, and visual treatment.
 - Use real image assets with appropriate alt text; do not embed text into photos.
-- Do not imply a photographed university, airline, hotel, or destination is a partner or owned property unless confirmed.
 - Optimize images and define dimensions to avoid layout shift.
-- Preserve the official logo proportions, colors, and clear space. Do not redraw, distort, crop, recolor, or add effects to the master logo.
+- Preserve official logo proportions, colors, and clear space.
 
 ## 11. Favicon and app icon
 
-Use the supplied standalone crowned globe + IR monogram + aircraft artwork as the only favicon source. The generated favicon package should include:
-- `favicon.ico` (16, 32, 48px frames)
-- PNG icons at 16, 32, 48, 64, 96, 128, 180, 192, 256, and 512px
-- `apple-touch-icon.png` (180px)
-- `android-chrome-192x192.png`
-- `android-chrome-512x512.png`
-- `site.webmanifest`
-
-Keep the source artwork intact; use high-quality downsampling and appropriate padding so the crown, globe, IR letters, and aircraft remain recognizable at small sizes. The app icon may use the full square navy-backed emblem. Do not substitute the wide wordmark for the favicon.
+Use the supplied standalone crowned globe + IR monogram + aircraft artwork as the only favicon source. Preserve source artwork and proportions. Do not substitute the wide wordmark for the favicon. Keep existing approved favicon assets intact; do not regenerate or overwrite them without a separate asset audit and approval.
 
 ## 12. Accessibility and quality
 
@@ -216,14 +175,15 @@ Target WCAG 2.2 AA:
 ## 13. Acceptance criteria
 
 The design is ready for implementation review when:
-- It visibly follows the supplied Imperial Route references, not a generic travel template.
-- The official brand artwork is preserved.
-- Navy, gold, and white tokens are used consistently.
-- Desktop has a balanced split hero; mobile stacks the two panels cleanly.
-- The Travel journey is an enquiry, not a pretend booking.
-- The Education journey is a structured student application.
+- It faithfully follows the exact UI Design Reference in `design/references/`.
+- No independently invented hero or mobile interaction replaces the reference.
+- Official brand artwork is preserved.
+- Colors, typography, spacing, and responsive behavior match the reference.
+- Education and Travel are both clearly represented.
+- Travel is an enquiry, not a pretend booking.
+- Education is a structured student application.
 - All website UI and copy are English.
 - No unverified company details or claims appear.
 - All buttons, links, dropdowns, and forms have real, defined behavior.
-- Responsive layouts pass 360px, 390px, 768px, 1024px, 1280px, 1440px, and 1920px checks.
-- The favicon package uses the supplied emblem without redesign.
+- Responsive layouts preserve the reference's visual hierarchy and remain usable.
+- Accessibility, SEO, and performance requirements are met.
