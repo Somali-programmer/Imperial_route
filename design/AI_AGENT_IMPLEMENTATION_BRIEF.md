@@ -10,7 +10,6 @@ Implement the Imperial Route website using the approved brand assets, repository
 2. `design/homepage-visual-spec.md` — homepage content and reference-led visual requirements.
 3. `design/PHASE_1_IMPLEMENTATION_PACK.md` — approved Phase 1 scope and business requirements.
 4. `design/HANDOFF.md` — handoff and workflow.
-5. `design/ASSET_INVENTORY.md` — asset locations and preservation rules.
 6. `design/references/` — inspect the exact visual reference before writing UI code.
 
 ## Non-negotiable design rule
@@ -31,7 +30,7 @@ If any text file conflicts with the reference, follow the reference and report t
 ## Work protocol
 
 1. Audit repository first: branch, package manager, framework/version, routes, components, styling, assets, tests, deployment, and existing changes.
-2. Confirm which image file is the authoritative UI Design Reference. If multiple images are ambiguous, stop and ask rather than guessing.
+2. Use `design/references/UI-design-reference.webp` as the approved UI Design Reference. Inspect it before coding; do not guess or substitute another design.
 3. Report audit findings and a concise implementation plan before significant edits.
 4. Work on a dedicated feature branch; never commit directly to main.
 5. Preserve existing functionality and unrelated files. Do not perform broad cleanup without approval.
