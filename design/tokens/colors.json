@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imperialroute.com/design/tokens/colors.schema.json",
+  "name": "Imperial Route Brand Colors",
+  "version": "1.0.0",
+  "description": "Canonical color tokens for the Imperial Route website. Do not introduce unapproved colors or alter token values without owner approval.",
+  "colorSpace": "sRGB",
+  "tokens": {
+    "navy-950": {
+      "value": "#000F41",
+      "role": "primary",
+      "usage": ["main header", "footer", "primary brand surfaces"]
+    },
+    "navy-900": {
+      "value": "#06143B",
+      "role": "secondary",
+      "usage": ["hero panels", "dark content surfaces"]
+    },
+    "navy-800": {
+      "value": "#10234D",
+      "role": "secondary",
+      "usage": ["secondary navy surfaces"]
+    },
+    "gold-500": {
+      "value": "#F5C800",
+      "role": "accent",
+      "usage": ["primary call-to-action buttons", "active states", "key highlights"]
+    },
+    "gold-600": {
+      "value": "#D9A900",
+      "role": "accent",
+      "usage": ["hover states", "deeper gold accents"]
+    },
+    "gold-300": {
+      "value": "#FFDF55",
+      "role": "decorative",
+      "usage": ["restrained decorative highlights"]
+    },
+    "white": {
+      "value": "#FFFFFF",
+      "role": "surface",
+      "usage": ["main content surfaces", "cards"]
+    },
+    "slate-50": {
+      "value": "#F4F7FC",
+      "role": "surface",
+      "usage": ["alternate light section backgrounds"]
+    },
+    "slate-100": {
+      "value": "#E7ECF4",
+      "role": "border",
+      "usage": ["borders", "dividers"]
+    },
+    "slate-600": {
+      "value": "#536078",
+      "role": "text-secondary",
+      "usage": ["secondary text on light surfaces"]
+    },
+    "slate-900": {
+      "value": "#172033",
+      "role": "text-primary",
+      "usage": ["main text on light surfaces"]
+    }
+  },
+  "rules": [
+    "Navy is the primary brand color; gold is an accent, not a competing full-page background.",
+    "Use navy text on gold buttons.",
+    "Do not use small gold text on white as the default.",
+    "Check text and interactive-state contrast against WCAG 2.2 AA.",
+    "Do not introduce arbitrary gradients, extra accent colors, decorative blobs, or random tints.",
+    "Preserve official logo and emblem artwork without recoloring or effects.",
+    "Any new token or change to an existing value requires explicit owner approval."
+  ]
+}
