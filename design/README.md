@@ -22,7 +22,7 @@ This applies to:
 - Color usage, typography, spacing, borders, radii, shadows, and decorative details.
 - Desktop, tablet, and mobile presentation wherever the reference shows those viewport states.
 
-**Responsive rule:** follow the responsive behavior visible in the reference. Do not independently decide to stack hero panels, create a carousel/two-slide selector, add autoplay, or change the mobile composition unless that behavior is explicitly visible in the reference. Where a viewport is not shown, adapt the same visual system conservatively while preserving hierarchy, service balance, usability, and accessibility. Do not invent a new visual concept.
+**Responsive rule:** match the approved UI reference. On mobile, the hero is a two-slide carousel (Education and Travel): automatically advance after a 5-second dwell and provide visible, accessible manual controls. Pause automatic rotation while the user interacts with the carousel and respect reduced-motion preferences. Do not make swipe the only navigation method. For unshown viewport sizes, adapt the same visual system conservatively.
 
 The official logo and standalone emblem artwork are brand assets, not design prompts. Preserve their proportions, colors, and artwork. Never redraw, distort, crop, recolor, or replace them.
 
