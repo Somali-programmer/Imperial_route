@@ -25,7 +25,7 @@ The site must feel like an established international consultancy brand. It must 
 - Desktop hero: Split Hero with two balanced service panels.
 - Desktop panel order: Education left; Travel right.
 - A restrained diagonal gold divider separates the panels.
-- Mobile and tablet hero: reproduce the responsive composition shown in the approved UI reference. Do not independently stack, carousel, tab, or add autoplay unless the reference visibly specifies that behavior. For unshown viewports, adapt conservatively while keeping both services accessible.
+- Mobile hero: use the owner-approved two-slide carousel (Education and Travel), automatically advancing after a 5-second dwell. Provide visible, accessible manual controls. Pause rotation during user interaction, respect reduced-motion preferences, and do not make swipe the only navigation method. Tablet follows the approved reference; adapt conservatively at unshown widths.
 - Website copy and all user-facing UI: English.
 - Layout: mobile-first, responsive, accessible.
 - Use the existing official brand assets; do not redraw or reinterpret the logo.
@@ -276,8 +276,7 @@ Mobile-first breakpoints:
 At minimum, verify 360, 390, 768, 1024, 1280, 1440, and 1920px.
 
 Mobile:
-- Follow the approved UI reference's mobile hero composition exactly; do not assume a stacked layout.
-- Keep both service CTAs visible without requiring a carousel.
+- Implement the two-slide mobile hero with a 5-second automatic dwell and visible, accessible manual controls. Ensure both Education and Travel remain discoverable without relying on autoplay.
 - Stack cards and form fields in one column.
 - Touch targets approximately 44×44 CSS pixels or larger.
 - No horizontal overflow, clipped content, or tiny navigation text.
@@ -334,7 +333,7 @@ Phase 1 homepage is ready for review when:
 - The approved Imperial Route brand assets are preserved.
 - Navy, gold, white, typography, spacing, and component styles are consistent.
 - Both Education and Travel are equally visible and understandable.
-- Desktop and mobile hero compositions match the approved UI reference; no independently invented responsive interaction is introduced.
+- Desktop hero matches the approved UI reference. Mobile uses the approved two-slide Education/Travel carousel with 5-second automatic rotation and manual accessible controls, pauses during user interaction, and respects reduced-motion preferences.
 - All homepage sections follow the approved order.
 - University, news, testimonial, and company claims are verified or clearly withheld.
 - Every visible CTA and navigation item has a defined working destination.
