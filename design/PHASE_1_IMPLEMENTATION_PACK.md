@@ -30,23 +30,9 @@ The site must feel like an established international consultancy brand. It must 
 - Layout: mobile-first, responsive, accessible.
 - Use the existing official brand assets; do not redraw or reinterpret the logo.
 
-### 2.1 Color tokens
+### 2.1 Canonical color tokens
 
-| Token | Hex | Use |
-|---|---|---|
-| Navy 950 | #000F41 | Header, footer, primary brand surfaces |
-| Navy 900 | #06143B | Hero panels and dark surfaces |
-| Navy 800 | #10234D | Secondary dark surfaces |
-| Gold 500 | #F5C800 | Main CTA and active accents |
-| Gold 600 | #D9A900 | Hover and deeper accent |
-| Gold 300 | #FFDF55 | Limited decorative highlight |
-| White | #FFFFFF | Main content surfaces |
-| Slate 50 | #F4F7FC | Alternate section background |
-| Slate 100 | #E7ECF4 | Borders and dividers |
-| Slate 600 | #536078 | Secondary text |
-| Slate 900 | #172033 | Main text on light surfaces |
-
-Use navy text on gold buttons. Do not use small gold text on white as a default. Verify contrast against WCAG 2.2 AA. Do not add unapproved colors or gradients.
+Use [`design/tokens/colors.json`](tokens/colors.json) as the single source of truth for all brand colors, HEX values, semantic roles, and usage restrictions. Do not hardcode duplicate palette values or introduce unapproved colors. Any palette change requires explicit owner approval. Verify text/background contrast against WCAG 2.2 AA.
 
 ### 2.2 Layout rules
 
