@@ -297,7 +297,7 @@ Mobile:
 - No horizontal overflow, clipped content, or tiny navigation text.
 
 Tablet:
-- Use side-by-side hero panels only when each panel has sufficient room for readable content.
+- Match the tablet composition shown in the approved UI reference. If the reference does not show the target width, adapt the same visual system conservatively without changing the hero concept.
 - Collapse navigation before it becomes crowded.
 
 Desktop:
