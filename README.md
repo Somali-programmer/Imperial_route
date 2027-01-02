@@ -1,6 +1,6 @@
 # Imperial Route
 
-**International Education Consultancy and Travel Agency**
+**Education Consultancy and Travel Agency**
 
 ## Canonical project specification
 
