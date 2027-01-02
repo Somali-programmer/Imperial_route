@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Canonical brand color tokens from design/tokens/colors.json */
+  --color-navy-950: #000F41;
+  --color-navy-900: #06143B;
+  --color-navy-800: #10234D;
+  --color-gold-500: #F5C800;
+  --color-gold-600: #D9A900;
+  --color-gold-300: #FFDF55;
+  --color-white: #FFFFFF;
+  --color-slate-50: #F4F7FC;
+  --color-slate-100: #E7ECF4;
+  --color-slate-600: #536078;
+  --color-slate-900: #172033;
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #172033;
+  overflow-x: hidden;
+}
+
+/* Visible accessible focus indicator matching brand palette */
+:focus-visible {
+  outline: 2px solid #F5C800;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
