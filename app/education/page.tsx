@@ -1,15 +1,17 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { STUDY_PATHWAY_STEPS, VERIFIED_PARTNER_UNIVERSITIES } from "@/lib/content";
+import { STUDY_PATHWAY_STEPS } from "@/lib/content";
+import { UniversitiesDirectory } from "@/components/education/UniversitiesDirectory";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Education Consultancy",
   description:
-    "Explore higher-education opportunities in Ethiopia with guidance on institutions, admission pathways, and scholarship information.",
+    "Explore 15 public and private universities in Ethiopia with campus information, logos, admission pathways, and student application guidance.",
 };
 
 const EDUCATION_SUPPORT = [
@@ -52,10 +54,10 @@ export default function EducationPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/contact"
+              href="#universities"
               className="inline-flex min-h-[48px] items-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-gold-300 hover:text-gold-300"
             >
-              Ask a Question
+              Browse 15 Universities
             </Link>
           </div>
         </Container>
@@ -98,7 +100,33 @@ export default function EducationPage() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50 py-16 sm:py-20">
+      <section
+        id="universities"
+        className="scroll-mt-24 border-t border-slate-100 bg-slate-50 py-16 sm:py-20"
+      >
+        <Container>
+          <div className="max-w-3xl">
+            <SectionHeading
+              eyebrow="Universities in Ethiopia"
+              title="Public & Private Universities"
+              description="Explore 10 public government universities and 5 private universities across Ethiopia. Select any university to view its campuses, focus areas, official website, and application guidance."
+            />
+          </div>
+          <div className="mt-8">
+            <Suspense
+              fallback={
+                <div className="rounded-2xl border border-slate-100 bg-white p-8 text-sm text-slate-600">
+                  Loading universities directory...
+                </div>
+              }
+            >
+              <UniversitiesDirectory />
+            </Suspense>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-slate-100 bg-white py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Step-by-Step"
@@ -109,7 +137,7 @@ export default function EducationPage() {
             {STUDY_PATHWAY_STEPS.map((step) => (
               <div
                 key={step.step}
-                className="rounded-2xl border border-slate-100 bg-white p-6"
+                className="rounded-2xl border border-slate-100 bg-slate-50 p-6"
               >
                 <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-0">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-navy-950 text-xs font-bold text-gold-300">
@@ -124,29 +152,6 @@ export default function EducationPage() {
                 </p>
               </div>
             ))}
-          </div>
-
-          <div className="mt-12 rounded-2xl border border-slate-100 bg-white p-6 sm:p-8">
-            <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Partner Universities
-            </h2>
-            {VERIFIED_PARTNER_UNIVERSITIES.length > 0 ? (
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {VERIFIED_PARTNER_UNIVERSITIES.map((uni) => (
-                  <div key={uni.id} className="rounded-xl border border-slate-100 p-5">
-                    <h3 className="font-serif text-lg font-bold text-navy-950">{uni.name}</h3>
-                    <p className="text-xs text-slate-600">{uni.location}</p>
-                    <p className="mt-2 text-sm text-slate-600">{uni.description}</p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Verified partner university profiles and official logos will be published here once
-                confirmed by Imperial Route. We do not list unverified institutions or imply
-                partnerships from editorial photographs.
-              </p>
-            )}
           </div>
         </Container>
       </section>

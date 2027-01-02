@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { StudentApplicationForm } from "@/components/forms/StudentApplicationForm";
 import { Container } from "@/components/shared/Container";
@@ -28,7 +29,15 @@ export default function StudentApplicationPage() {
 
       <section className="bg-slate-50 py-12 sm:py-16">
         <Container className="max-w-[920px]">
-          <StudentApplicationForm />
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-slate-100 bg-white p-8 text-sm text-slate-600 shadow-sm">
+                Loading application form...
+              </div>
+            }
+          >
+            <StudentApplicationForm />
+          </Suspense>
         </Container>
       </section>
     </>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Info, Loader2 } from "lucide-react";
 import { STUDY_LEVELS, studentApplicationSchema } from "@/lib/validation";
 
@@ -58,12 +59,21 @@ const inputClasses =
   "mt-1.5 block w-full rounded-lg border border-slate-100 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-600/70 transition-colors focus:border-navy-950 focus:outline-none focus:ring-2 focus:ring-gold-500/60";
 
 export function StudentApplicationForm() {
+  const searchParams = useSearchParams();
   const [currentStep, setCurrentStep] = useState(1);
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
   const [referenceId, setReferenceId] = useState("");
+
+  useEffect(() => {
+    const requestedUniversity = searchParams.get("university")?.trim().slice(0, 120);
+    if (!requestedUniversity) return;
+    setForm((prev) =>
+      prev.preferredInstitution ? prev : { ...prev, preferredInstitution: requestedUniversity }
+    );
+  }, [searchParams]);
 
   const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -582,6 +592,14 @@ export function StudentApplicationForm() {
               </p>
               <p className="mt-1 font-medium text-navy-950">{form.intendedIntake || "—"}</p>
             </div>
+            {form.preferredInstitution ? (
+              <div className="sm:col-span-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                  Preferred Institution
+                </p>
+                <p className="mt-1 font-medium text-navy-950">{form.preferredInstitution}</p>
+              </div>
+            ) : null}
           </div>
 
           <div className="rounded-xl border border-gold-500/40 bg-slate-50 p-4 text-sm text-slate-600">
