@@ -476,3 +476,14 @@ The Phase 1 homepage is ready for review only when:
 - Lint, TypeScript, available tests, and production build pass.
 
 The agent must report evidence for each completed item. Do not claim production readiness or security validation that has not been performed.
+
+
+## 16. Future Admin Dashboard and Content Management Center (CMC)
+
+The future Admin Dashboard and its integrated **Content Management Center (CMC)** are documented as recommended architecture only in [docs/architecture/FUTURE_ADMIN_CMC_ARCHITECTURE.md](docs/architecture/FUTURE_ADMIN_CMC_ARCHITECTURE.md).
+
+This future design is **not approved for implementation yet**. The public website must first be completed, reviewed, and explicitly accepted by the owner. Only after that acceptance may the Admin Dashboard/CMC design, data architecture, backend structure, security model, and technology choices be reviewed for final approval. Implementation requires separate explicit authorization.
+
+The public website must nevertheless be built with maintainability and future scalability in mind: modular feature boundaries, reusable design primitives, typed content contracts, separation of presentation/business logic/data access, server-side validation, secure environment handling, performance discipline, accessibility, and automated quality checks. This preparation must not create premature admin routes, CMS modules, database tables, migrations, or integrations.
+
+The recommended technology direction and exclusions are recorded in the future architecture document. Do not add a second backend framework, separate CMS, microservices, extra state management, or other optional infrastructure without a documented requirement and owner approval.
