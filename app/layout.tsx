@@ -17,7 +17,22 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.APP_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
+const ogImage = {
+  url: "/brand/social-media-share-og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Imperial Route — Educational Consultancy and Travel Agency",
+  type: "image/jpeg",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,9 +44,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
+    url: "/",
     type: "website",
     locale: "en_US",
     siteName: SITE_CONFIG.name,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    images: [ogImage.url],
   },
   icons: {
     icon: [

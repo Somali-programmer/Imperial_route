@@ -111,11 +111,17 @@ export default function EducationPage() {
                 key={step.step}
                 className="rounded-2xl border border-slate-100 bg-white p-6"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy-950 text-xs font-bold text-gold-300">
-                  {step.step}
-                </span>
-                <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+                <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-0">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-navy-950 text-xs font-bold text-gold-300">
+                    {step.step}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold leading-snug text-navy-950 lg:mt-4">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 lg:mt-2">
+                  {step.description}
+                </p>
               </div>
             ))}
           </div>

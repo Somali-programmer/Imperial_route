@@ -6,7 +6,7 @@ export function FinalCTA() {
   return (
     <section className="bg-navy-900 py-16 text-white sm:py-20">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="max-w-3xl text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
             Ready to Take the Next Step?
           </p>
@@ -17,7 +17,7 @@ export function FinalCTA() {
             Choose the dedicated pathway below so we can review your request clearly. Student
             applications do not guarantee admission, and travel requests are enquiries only.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-8 flex flex-col items-start justify-start gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link
               href="/education/apply"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-600 sm:w-auto"

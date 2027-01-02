@@ -22,7 +22,7 @@ export function CoreServices() {
               international travel, Imperial Route provides structured, reliable guidance
               across both divisions.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 hidden lg:block">
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 rounded-lg bg-navy-950 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
@@ -88,6 +88,17 @@ export function CoreServices() {
               </article>
             ))}
           </div>
+        </div>
+
+        {/* Mobile & Tablet placement: below the two service cards */}
+        <div className="mt-8 flex justify-center lg:hidden">
+          <Link
+            href="/about"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-navy-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800 sm:w-auto"
+          >
+            <span>Explore All Services</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </Container>
     </section>

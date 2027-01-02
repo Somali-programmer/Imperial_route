@@ -33,60 +33,62 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-300">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-slate-100 transition-colors hover:text-gold-300">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className="text-slate-100 transition-colors hover:text-gold-300">
-                  News &amp; Updates
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-8 md:contents">
+            <div className="lg:col-span-2">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-300">
+                Navigation
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="text-slate-100 transition-colors hover:text-gold-300">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/news" className="text-slate-100 transition-colors hover:text-gold-300">
+                    News &amp; Updates
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-300">
-              Services
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/education" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Study in Ethiopia
-                </Link>
-              </li>
-              <li>
-                <Link href="/education/apply" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Student Application
-                </Link>
-              </li>
-              <li>
-                <Link href="/travel" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Travel Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/travel#enquiry" className="text-slate-100 transition-colors hover:text-gold-300">
-                  Travel Enquiry
-                </Link>
-              </li>
-            </ul>
+            <div className="lg:col-span-2">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-300">
+                Services
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/education" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Study in Ethiopia
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/education/apply" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Student Application
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/travel" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Travel Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/travel#enquiry" className="text-slate-100 transition-colors hover:text-gold-300">
+                    Travel Enquiry
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-3">
@@ -118,7 +120,6 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-navy-800 pt-6 text-xs text-slate-100 sm:flex-row sm:items-center">
           <p>&copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.</p>
-          <p>Travel submissions are enquiries only and do not represent confirmed bookings.</p>
         </div>
       </Container>
     </footer>
